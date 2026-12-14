@@ -10,7 +10,7 @@ RAG systems fail in two places: the retriever returns irrelevant context, or the
 
 - Scores three failure modes separately: context relevance (retriever), faithfulness / hallucination (generator), and answer correctness (end-to-end)
 - **100% faithfulness rate** across the benchmark, with per-query evidence for every judgment
-- Full 12-query evaluation run costs **$0.0296** (~$0.0025/query) — cost and latency (avg/p95) tracked per query, so quality improvements have a price tag
+- Full 12-query evaluation run costs **$0.0370** (~$0.0031/query) — cost and latency (avg/p95) tracked per query, so quality improvements have a price tag
 - CI-ready: pytest suite fully mocks the Anthropic client — no API key or spend needed to run tests
 
 ## Architecture
@@ -106,8 +106,8 @@ AGGREGATE SUMMARY
   Avg latency           : 1512ms
   p95 latency           : 1951ms
   Total tokens          : 19,837 in / 3,429 out
-  Total cost            : $0.0296
-  Cost per query        : $0.00247
+  Total cost            : $0.0370
+  Cost per query        : $0.00308
 ======================================================================
 ```
 
@@ -309,7 +309,7 @@ the baseline `TfidfRetriever`, once with `rag/hybrid_retriever.py`'s `HybridRera
 (BM25 + a dense bi-encoder fused via Reciprocal Rank Fusion, then reranked by a cross-encoder) —
 and reports retrieval-quality and LLM-judged metrics side by side. It's a live run: two full
 generation + LLM-as-judge passes over the dataset, so it costs roughly 2x a single `run_eval.py`
-run (~$0.06 total in the run below).
+run (~$0.07 total in the run below).
 
 ```bash
 python run_eval_compare.py
@@ -325,7 +325,7 @@ python run_eval_compare.py
 | Faithfulness rate | 100% | 100% |
 | Avg correctness | 2.67/3 | 2.75/3 |
 | Avg RAG latency | 1892ms | 1696ms |
-| Total cost | $0.0285 | $0.0297 |
+| Total cost | $0.0356 | $0.0371 |
 
 **Findings:**
 - **Recall@3 was saturated at 1.00 for both retrievers** — with `top_k=3` on a 26-chunk corpus,

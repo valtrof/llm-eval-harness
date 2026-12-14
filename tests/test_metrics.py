@@ -30,8 +30,8 @@ def test_cost_calculation():
     metrics.add(_make_result(in_tokens=1_000_000, out_tokens=1_000_000))
 
     s = metrics.summary()
-    # 1M input @ $0.80/MTok + 1M output @ $4.00/MTok = $4.80
-    assert s["total_cost_usd"] == 4.8
+    # 1M input @ $1.00/MTok + 1M output @ $5.00/MTok = $6.00
+    assert s["total_cost_usd"] == 6.0
 
 
 def test_empty_metrics_returns_empty():

@@ -2,8 +2,8 @@ from dataclasses import dataclass, field
 
 # Pricing per million tokens for claude-haiku-4-5
 # Verify current rates at https://anthropic.com/pricing
-HAIKU_INPUT_PRICE_PER_MTOK = 0.80
-HAIKU_OUTPUT_PRICE_PER_MTOK = 4.00
+HAIKU_INPUT_PRICE_PER_MTOK = 1.00
+HAIKU_OUTPUT_PRICE_PER_MTOK = 5.00
 
 
 @dataclass
